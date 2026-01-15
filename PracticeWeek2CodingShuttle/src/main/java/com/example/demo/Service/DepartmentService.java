@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.DTO.DepartmentDTO;
 import com.example.demo.Entity.Department;
+import com.example.demo.Exception.ResourceNotFoundException;
 import com.example.demo.Repo.DepartmentRepo;
 
 @Service
@@ -57,5 +58,23 @@ public class DepartmentService {
 				.map(dept -> modelMapper.map(dept, DepartmentDTO.class))
 				.collect(Collectors.toList());
 	}
+	
+	public Boolean deleteADepartment(Long departmentId) {
+		whetherDepartmentExists(departmentId);
+		
+		dRepo.deleteById(departmentId);
+		return true;
+		
+	}
+	
+	public void whetherDepartmentExists(Long deptId){
+	       boolean exists =  dRepo.existsById(deptId);
+
+	       if(!exists)
+	           throw new ResourceNotFoundException("this department does not exist with id "+deptId);
+
+	    }
+
+	    
 
 }
