@@ -33,7 +33,7 @@ public class PasswordValidator implements ConstraintValidator<PasswordValidation
     			hasUpperCase=true;
     		else if(Character.isLowerCase(c))
     			hasLowerCase=true;
-    		else if(specialCharacters.indexOf(c)!=1)
+    		else if(specialCharacters.indexOf(c)!=-1)
     			hasSpecialChar=true;
     		
     		//early exit

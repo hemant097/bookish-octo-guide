@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.DTO.DepartmentDTO;
 import com.example.demo.Entity.Department;
-import com.example.demo.Entity.Product;
 import com.example.demo.Exception.ResourceNotFoundException;
 import com.example.demo.Repo.DepartmentRepo;
 
